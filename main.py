@@ -1,4 +1,4 @@
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 
 app = FastAPI()
 
@@ -13,28 +13,32 @@ def agent_card():
         "name": "Weather Agent",
         "description": "A2A compatible weather assistant",
         "version": "1.0.0",
-        "url": "https://web-production-8d574405.up.railway.app",
+        "url": "https://web-production-8d574405.up.railway.app/rpc",
+        "preferredTransport": "JSONRPC",
         "provider": {
             "organization": "Demo"
         },
-        "defaultInputModes": [
-            "text"
-        ],
-        "defaultOutputModes": [
-            "text"
-        ],
         "capabilities": {
-            "streaming": False
+            "streaming": False,
+            "pushNotifications": False
         },
         "skills": [
             {
                 "id": "weather",
                 "name": "Weather Lookup",
-                "description": "Provides weather information",
-                "tags": [
-                    "weather",
-                    "forecast"
-                ]
+                "description": "Provides weather information"
             }
         ]
+    }
+
+@app.post("/rpc")
+async def rpc(request: Request):
+    payload = await request.json()
+
+    return {
+        "jsonrpc": "2.0",
+        "id": payload.get("id", "1"),
+        "result": {
+            "message": "Hello from Weather Agent"
+        }
     }
