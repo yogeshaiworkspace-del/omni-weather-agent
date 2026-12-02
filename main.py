@@ -2,6 +2,7 @@ from fastapi import FastAPI, Request
 
 app = FastAPI()
 
+
 @app.get("/")
 def health():
     return {
@@ -12,15 +13,18 @@ def health():
 @app.get("/.well-known/agent-card.json")
 def agent_card():
     return {
+        "protocolVersion": "1.0",
         "name": "Weather Agent",
         "description": "A2A compatible weather assistant",
         "version": "1.0.0",
+        "provider": {
+            "organization": "Demo"
+        },
         "supportedInterfaces": [
             {
                 "url": "https://web-production-8d574405.up.railway.app/rpc",
                 "protocolBinding": "JSONRPC",
-                "protocolVersion": "1.0",
-                "name": "Weather Agent"
+                "protocolVersion": "1.0"
             }
         ],
         "capabilities": {
