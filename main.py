@@ -55,10 +55,21 @@ def agent_card():
 async def rpc(request: Request):
     body = await request.json()
 
+    method = body.get("method", "")
+
+    if method == "agent.getCard":
+        return {
+            "jsonrpc": "2.0",
+            "id": body.get("id"),
+            "result": {
+                "name": "Weather Agent"
+            }
+        }
+
     return {
         "jsonrpc": "2.0",
-        "id": body.get("id", "1"),
+        "id": body.get("id"),
         "result": {
-            "message": "Hello from Weather Agent"
+            "status": "ok"
         }
     }
