@@ -19,7 +19,8 @@ def agent_card():
             {
                 "url": "https://web-production-8d574405.up.railway.app/rpc",
                 "protocolBinding": "JSONRPC",
-                "protocolVersion": "1.0"
+                "protocolVersion": "1.0",
+                "name": "Weather Agent"
             }
         ],
         "capabilities": {
