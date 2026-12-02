@@ -54,7 +54,7 @@ def agent_card():
 @app.post("/rpc")
 async def rpc(request: Request):
     body = await request.json()
-
+    print("REQUEST:", body)
     method = body.get("method", "")
 
     if method == "agent.getCard":
