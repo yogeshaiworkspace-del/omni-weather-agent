@@ -13,30 +13,16 @@ def health():
 @app.get("/.well-known/agent-card.json")
 def agent_card():
     return {
-        "protocolVersion": "1.0",
         "name": "Weather Agent",
-        "description": "A2A compatible weather assistant",
         "version": "1.0.0",
+        "description": "Weather assistant",
+        "url": "https://web-production-8d574405.up.railway.app/rpc",
+        "protocolVersion": "0.3.0",
         "provider": {
-            "organization": "Demo"
+            "organization": "Demo",
+            "url": "https://web-production-8d574405.up.railway.app"
         },
-        "supportedInterfaces": [
-            {
-                "url": "https://web-production-8d574405.up.railway.app/rpc",
-                "protocolBinding": "JSONRPC",
-                "protocolVersion": "1.0"
-            }
-        ],
-        "capabilities": {
-            "streaming": False,
-            "pushNotifications": False
-        },
-        "defaultInputModes": [
-            "text/plain"
-        ],
-        "defaultOutputModes": [
-            "text/plain"
-        ],
+        "capabilities": {},
         "skills": [
             {
                 "id": "weather",
@@ -47,7 +33,9 @@ def agent_card():
                     "forecast"
                 ]
             }
-        ]
+        ],
+        "defaultInputModes": [],
+        "defaultOutputModes": []
     }
 
 
